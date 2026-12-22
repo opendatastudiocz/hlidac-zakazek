@@ -1,0 +1,199 @@
+# Instalace E-ZAK, které hlídač prochází: adresa | název.
+# Zdroj: https://ezak.cz/reference (staženo 2026-12-22). Další lze připsat na nový řádek.
+zakazky.ibp.cz | BFÚ – Biofyzikální ústav AV ČR, v.v.i.
+zakazky.cendis.cz | CENDIS – Centrum dopravních informačních systémů Ministerstva dopravy ČR
+zakazky.czechglobe.cz | Centrum výzkumu globální změny AV ČR, v.v.i.
+ezak.cnb.cz | Česká národní banka
+verejnezakazky.rozhlas.cz | Český rozhlas
+ezak-czso.cz | Český statistický úřad
+zakazky.cesnet.cz | CESNET, z. s. p. o.
+zakazky.eru.gov.cz | Energetický regulační úřad
+gfr.ezak.cz | Generální finanční ředitelství
+mfcr.ezak.cz | Ministerstvo financí ČR
+mpsv.ezak.cz | Ministerstvo práce a sociálních věcí
+zakazky.eagri.cz | Ministerstvo zemědělství
+ezak.mzp.cz | Ministerstvo životního prostředí
+zakazky.sshr.cz | Správa státních hmotných rezerv
+zakazky.spravazeleznic.cz | Správa železnic, státní organizace
+zakazky.spucr.cz | Státní pozemkový úřad
+zakazky.svscr.cz | Státní veterinární správa ČR
+zakazky.szif.cz | SZIF – Státní zemědělský intervenční fond
+zakazky.caa.cz | Úřad pro civilní letectví
+zakazky.vlada.cz | Úřad vlády České republiky
+ezak.vscr.cz | Vězeňská služba České republiky
+verejnezakazky.vop.cz | VOP
+zakazky.czu.cz | Česká zemědělská univerzita v Praze
+zakazky.jamu.cz | Janáčkova akademie múzických umění v Brně
+zakazky.muni.cz | Masarykova univerzita
+zakazky.mendelu.cz | Mendelova univerzita v Brně
+zakazky.osu.cz | Ostravská univerzita v Ostravě
+zakazky.slu.cz | Slezská univerzita v Opavě
+zakazky.tul.cz | Technická univerzita v Liberci
+zakazky.uhk.cz | Univerzita Hradec Králové
+ezak.ujep.cz | Univerzita Jana Evangelisty Purkyně
+zakazky.cuni.cz | Univerzita Karlova v Praze
+zakazky.upol.cz | Univerzita Palackého v Olomouci
+ezak.ujf.cas.cz | Ústav jaderné fyziky
+zakazky.vetuni.cz | Veterinární univerzita Brno
+zakazky.vsb.cz | VŠB – Vysoká škola báňská
+zakazky.vse.cz | Vysoká škola ekonomická v Praze
+zakazky.vspj.cz | Vysoká škola polytechnická Jihlava
+zakazky.zcu.cz | Západočeská univerzita
+ezak.allotender.cz | Allo Tender
+zakazky.arlinnovation.cz | ARL Innovation
+verejne-zakazky-zadavatele.ezak.cz | A.Z.A.P. spol. s r.o.
+zakazky.dlc.cz | DLC Management s.r.o.
+zakazky.dprm.cz | D.P.R. Management s.r.o.
+ezak.dpurevit.cz | DPU REVIT s.r.o.
+ezak.enviagentura.cz | ENVI Agentura
+ezak.e-tenders.cz | E-ZAK společnosti e-tenders
+ezak.tendera.cz | TENDERA partners, s.r.o.
+zakazky.navigaassistance.cz | Naviga Assistance, s.r.o.
+zakazky.operatorict.cz | Operátor ICT, a.s
+zakazky.rpa.cz | Regionální poradenská agentura
+www.zakazkywebsport.cz | WebSport & Consulting service s.r.o.
+muas.ezak.cz | Město Aš
+zakazky.mesto-albrechtice.cz | Město Albrechtice
+ezak.benesov-city.cz | Město Benešov
+zakazky.mesto-beroun.cz | Město Beroun
+zakazky.bilina.cz | Město Bílina
+bohumin.ezak.cz | Město Bohumín
+zakazky.boskovice.cz | Město Boskovice
+zakazky.breclav.eu | Město Břeclav
+zakazky.ceska-kamenice.cz | Město Česká Kamenice
+zakazky.mucl.cz | Město Česká Lípa
+zakazky.ceska-trebova.cz | Město Česká Třebová
+ezak.cesbrod.cz | Město Český Brod
+zakazky.ckrumlov.cz | Město Český Krumlov
+zakazky.tesin.cz | Město Český Těšín
+zakazky.cheb.cz | Město Cheb
+zakazky.chomutov-mesto.cz | Město Chomutov
+zakazky.chotebor.cz | Město Chotěboř
+zakazky.chrudim-city.cz | Město Chrudim
+zakazky.dacice.cz | Město Dačice
+zakazky.mmdecin.cz | Město Děčín
+zakazky.mestodobris.cz | Město Dobříš
+zakazky.doksy.com | Město Doksy
+zakazky.domazlice.info | Město Domažlice
+zakazky.mudk.cz | Město Dvůr Králové nad Labem
+zakazky.mufrenstat.cz | Město Frenštát pod Radhoštěm
+www.zakazkyfm.cz | Město Frýdek-Místek
+zakazky.muhb.cz | Město Havlíčkův Brod
+zakazky.mestoholice.cz | Město Holice
+zakazky.muhorazdovice.cz | Město Horaždovice
+zakazky.hornislavkov.cz | Město Horní Slavkov
+zakazky.horovice.net | Město Hořovice
+zakazky.ivancice.cz | Město Ivančice
+zakazky.jihlava.cz | Město Jihlava
+zakazky.mestokaplice.cz | Město Kaplice
+ezak.mmkv.cz | Město Karlovy Vary
+ezak.karvina.cz | Město Karviná
+zakazky.mesto-klatovy.cz | Město Klatovy
+zakazky.mukolin.cz | Město Kolín
+zakazky.koprivnice.cz | Město Kopřivnice
+zakazky.kostelecno.cz | Město Kostelec Nad Orlicí
+kraluvdvur.ezak.cz | Město Králův Dvůr
+zakazky.krnov.cz | Město Krnov
+ezak.mesto-kromeriz.cz | Město Kroměříž
+zakazky.kutnahora.cz | Město Kutná Hora
+zakazky.lanskroun.eu | Město Lanškroun
+zakazky.liberec.cz | Město Liberec
+zakazky.litomysl.cz | Město Litomyšl
+zakazky.mulitvinov.cz | Město Litvínov
+zakazky.mulouny.cz | Město Louny
+zakazky.meulovo.cz | Město Lovosice
+zakazky.muml.cz | Město Mariánské lázně
+zakazky.milevsko-mesto.cz | Město Milevsko
+zakazky.mesto-milovice.cz | Město Milovice
+zakazky.nejdek.cz | Město Nejdek
+zakazky.nmnm.cz | Nové Město na Moravě
+zakazky.novy-bor.cz | Město Nový Bor
+ezak.novyjicin.cz | Město Nový Jičín
+zakazky.mesto-nymburk.cz | Město Nymburk
+zakazky.odry.cz | Město Odry
+zakazky.opava-city.cz | Město Opava
+mesto-oslavany.ezak.cz | Město Oslavany
+zakazky.ostrov.cz | Město Ostrov
+zakazky.otrokovice.cz | Město Otrokovice
+zakazky.petrvald-mesto.cz | Město Petřvald
+zakazky.mestoprelouc.cz | Město Přelouč
+rosice.ezak.cz | Město Rosice
+vzakazky.rumburk.cz | Město Rumburk
+zakazky.rychnov-city.cz | Město Rychnov nad Kněžnou
+zakazky.slapanice.cz | Město Šlapanice
+verejne.zakazky.mesto-sluknov.cz | Město Šluknov
+ezak.sokolov.cz | Město Sokolov
+zakazky.mesto-studenka.cz | Město Studénka
+zakazky.sumperk.cz | Město Šumperk
+zakazky.mestosusice.cz | Město Sušice
+zakazky.tachov-mesto.cz | Město Tachov
+zakazky.teplice.cz | Město Teplice
+zakazky.tisnov.cz | Město Tišnov
+zakazky.trebic.cz | Město Třebíč
+zakazky.mesto-trebon.cz | Město Třeboň
+zakazky.trinecko.cz | Město Třinec
+zakazky.trutnov.cz | Město Trutnov
+zakazky.turnov.cz | Město Turnov
+zakazky.tnv.cz | Město Týn nad Vltavou
+zakazky.usti-nad-labem.cz | Město Ústí nad Labem
+valasskemezirici.ezak.cz | Město Valašské Meziříčí
+zakazky.varnsdorf.cz | Město Varnsdorf
+zakazky.muvrchlabi.cz | Město Vrchlabí
+zakazky.meuvyskov.cz | Město Vyškov
+zakazky.zdarns.cz | Město Žďár nad Sázavou
+zakazky.ovajih.cz | Městská část Ostrava-Jih
+ezak.praha4.cz | Městská část Praha 4
+zakazky.praha6.cz | Městská část Praha 6
+ezak.praha8.cz | Městská část Praha 8
+zakazky.praha12.cz | Městská část Praha 12
+ezak.praha14.cz | Městská část Praha 14
+zakazky.repy.cz | Městská část Praha 17
+zakazky.letnany.cz | Městská část Praha 18
+zakazky.pocernice.cz | Městská část Praha 20
+zakazky.reckovice.cz | Městská část Řečkovice a Mokrá Hora
+ezak.brno.cz | Statutární město Brno (Magistrát města Brna)
+zakazky.brno-stred.cz | Úřad městské části Brno-střed
+zakazky.praha5.cz | Úřad městské části Praha 5
+zakazky.nemlib.cz | Krajská nemocnice Liberec
+zakazky.nemjil.cz | MMN, a.s.
+ezak.fnbrno.cz | Fakultní nemocnice Brno
+zakazky.kzcr.eu | Krajská zdravotní, a.s.
+ezak.jihnem.cz | Jihočeské nemocnice
+nmbbrno.ezak.cz | Nemocnice Milosrdných bratří
+ezak.cejiza.cz | Centrální jihomoravský zadavatel a zaručitel
+ezak.kr-karlovarsky.cz | Karlovarský kraj
+zakazky.cenakhk.cz | Královéhradecký kraj
+ezak.cnpk.cz | Centrální nákup Plzeňského kraje
+zakazky.pardubickykraj.cz | Krajský úřad Pardubického kraje
+msk.ezak.cz | Moravskoslezský kraj
+zakazky.krajbezkorupce.cz | Jihomoravský kraj
+ezak.kr-vysocina.cz | Kraj Vysočina
+zakazky.kr-stredocesky.cz | Středočeský kraj
+zakazky.ceproas.cz | ČEPRO, a.s.
+ztraty.ceps.cz | ČEPS, a.s.
+ezak.distep.cz | DISTEP a.s.
+ezak.eon.cz | EG.D, a.s.
+verejnezakazky.ado.cz | Arcibiskupství olomoucké
+zakazky.bkom.cz | BKOM – Brněnské komunikace
+zakazky.cep-rra.cz | Centrum evropského projektování a.s., Hradec Králové
+zakazky.ctyrlistekostrava.cz | Čtyřlístek
+zakazky.dpkv.cz | Dopravní podnik Karlovy Vary, a.s.
+zakazky.muuo.cz | Město Ústí nad Orlicí a společnost Tepvos spol. s r.o.
+vz.osms.cz | Osmá správa majetku a služeb a.s.
+zakazky.pku.cz | Palivový kombinát Ústí, s.p.
+zakazky.pvs.cz | Pražská vodohospodářská společnost, a.s.
+zakazky.pmdp.cz | Plzeňské městské dopravní podniky
+ezak.ropid.cz | Regionální organizátor pražské integrované dopravy, příspěvkové organizace
+zakazky.sako.cz | SAKO Brno, a.s.
+zakazky.sneo.cz | SNEO a.s.
+ezak.suspk.cz | Správa a údržba silnic Pardubického kraje
+zakazky.starezsport.cz | STAREZ–SPORT, a.s.
+ezak.straziste.cz | Svazek obcí mikroregionu Stražiště (město Pacov)
+zakazky.vak-hod.cz | VAKHOD – Vodovody a kanalizace Hodonín, a.s.
+zakazky.vodarenska.cz | Vodárenská akciová společnost, a.s.
+zakazky.vstab.cz | Vodárenská společnost Táborsko s.r.o.
+zakazky.vak-bv.cz | Vodovody a kanalizace Břeclav, a.s.
+zakazky.vakmb.info | Vodovody a kanalizace Mladá Boleslav, a.s.
+zakazky.vakpce.cz | Vodovody a kanalizace Pardubice, a.s.
+zakazky.vakpr.cz | Vodovody a kanalizace Přerov, a.s.
+zakazky.zelivska.cz | Želivská provozní a.s.

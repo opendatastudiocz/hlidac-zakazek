@@ -1,0 +1,47 @@
+name: Hlídač zakázek
+
+on:
+  schedule:
+    - cron: "23 3 * * *" # 4:23 v zimě, 5:23 v létě; GitHub může start zpozdit
+  workflow_dispatch:
+    inputs:
+      dni:
+        description: Kolik dní zpět číst NEN, Věstník a TED
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hlidac
+
+jobs:
+  hlidac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - id: beh
+        run: python -m hlidac --dni "$DNI"
+        env:
+          DNI: ${{ inputs.dni || '5' }}
+        continue-on-error: true
+      - name: Uložit výsledky
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Denní běh hlídače"
+          git pull --rebase
+          git push
+      - name: Ohlásit neúspěšný běh
+        if: steps.beh.outcome == 'failure'
+        run: |
+          echo "::error::Hlídač selhal nebo neodpověděla víc než třetina zdrojů, viz data/posledni_beh.json"
+          exit 1
