@@ -234,7 +234,7 @@ Další instalaci přidáte řádkem `adresa | název` v souboru [`ezak_instalac
 - [`.github/workflows/hlidac.yml`](.github/workflows/hlidac.yml) spouští hlídače každý den. Ručně ho spustíte v záložce Actions tlačítkem Run workflow.
 - `data/nalezene.json` obsahuje nalezené zakázky s datem nálezu, `data/prectene.json` už posouzené zakázky a `data/posledni_beh.json` souhrn posledního běhu včetně nedostupných zdrojů.
 
-Ranní e-mail chodí přes Gmail a jen tehdy, když přibyla nová vhodná zakázka.
+Souhrn chodí přes Gmail každou středu ráno, i když žádná nová zakázka není. Slouží tak i jako kontrola, že hlídač běží.
 
 ## Spuštění na počítači
 
