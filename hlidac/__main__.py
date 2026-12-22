@@ -1,4 +1,4 @@
-"""Denní běh: python -m hlidac [--dni N]
+"""Denní běh: python -m hlidac [--dni N] [--znovu]
 
 Projde registry, nové relevantní zakázky zapíše do data/nalezene.json
 a obnoví seznamy v README.md.
@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import zdroje
-from .relevance import normalizuj, posud
+from .relevance import normalizuj, posud, tesne_vedle
 
 KOREN = Path(__file__).resolve().parent.parent
 PRECTENE = KOREN / "data" / "prectene.json"
@@ -89,13 +89,16 @@ def obnov_readme(text, useky):
 def main():
     ap = argparse.ArgumentParser(prog="hlidac")
     ap.add_argument("--dni", type=int, default=5, help="kolik dní zpět číst NEN, Věstník a TED")
-    dni = ap.parse_args().dni
+    ap.add_argument("--znovu", action="store_true",
+                    help="posoudit i už přečtené zakázky, hodí se po změně filtru")
+    volby = ap.parse_args()
+    dni = volby.dni
     ted = datetime.now(ZoneInfo("Europe/Prague"))
     dnes: date = ted.date()
 
     prectene, nalezene = _nacti(PRECTENE, {}), _nacti(NALEZENE, [])
     vsechny, chyby = zdroje.nacti_vse(dnes - timedelta(days=dni))
-    nove = [z for z in vsechny if z.id not in prectene]
+    nove = [z for z in vsechny if volby.znovu or z.id not in prectene]
     nedoctene = {z.id for z in zdroje.dopln_popisy(nove)}
     pridane = vyber(nove, nalezene, dnes)
     nalezene += pridane
@@ -116,6 +119,11 @@ def main():
     print(f"Prošlo {len(vsechny)} zakázek, nových {len(nove)}, relevantních {len(pridane)}.")
     for z in pridane:
         print(f"  + [{z['zdroj']}] {z['nazev']} | {z['zadavatel']} | {', '.join(z['temata'])}")
+    # Pro kontrolu přísnosti filtru: co se tématu jen dotklo a neprošlo.
+    print("Těsně vedle:")
+    for z in nove:
+        if tesne_vedle(z.nazev, z.popis):
+            print(f"  - [{z.zdroj}] {z.nazev} | {z.zadavatel} | {z.url}")
     for ch in chyby:
         print("  ! " + ch, file=sys.stderr)
     # Když selže víc než třetina zdrojů, běh má skončit chybou, ne tichem.

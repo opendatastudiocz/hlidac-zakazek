@@ -77,3 +77,12 @@ def posud(nazev, popis=""):
     return [t for t in V_NAZVU
             if any(re.search(v, n) for v in V_NAZVU[t])
             or any(re.search(v, p) for v in V_POPISU.get(t, []))]
+
+
+def tesne_vedle(nazev, popis=""):
+    """Zakázka se tématu dotýká, ale filtrem neprošla."""
+    if posud(nazev, popis):
+        return False
+    return bool(re.search(r"demograf|populac|arcgis|otevren\w+ dat|datov\w+ (?:portal|analy)|vizualiz"
+                          r"|statisti|mapov|dashboard|prognoz|geoportal|strategick\w+ plan", normalizuj(nazev))
+                or re.search(r"demografick|populacn|arcgis|datov\w+ portal|otevren\w+ dat", normalizuj(popis)))

@@ -1,5 +1,5 @@
 import pytest
-from hlidac.relevance import posud
+from hlidac.relevance import posud, tesne_vedle
 
 
 @pytest.mark.parametrize("nazev", [
@@ -45,3 +45,9 @@ def test_tema_v_popisu():
 def test_okrajova_zminka_v_popisu_nestaci():
     assert not posud("Podpora ekonomického systému", "Nástroj pro vizualizaci dat a dashboardy, export otevřených dat.")
     assert not posud("Nový pavilon MŠ", "Kapacita reaguje na demografický vývoj ve městě.")
+
+
+def test_tesne_vedle():
+    assert tesne_vedle("Statistický program")
+    assert not tesne_vedle("Úklidové služby")
+    assert not tesne_vedle("Demografická studie")

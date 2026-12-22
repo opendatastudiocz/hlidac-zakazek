@@ -8,6 +8,10 @@ on:
       dni:
         description: Kolik dní zpět číst NEN, Věstník a TED
         default: "5"
+      znovu:
+        description: Posoudit i už přečtené zakázky (po změně filtru)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,9 +31,10 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - id: beh
-        run: python -m hlidac --dni "$DNI"
+        run: python -m hlidac --dni "$DNI" $ZNOVU
         env:
           DNI: ${{ inputs.dni || '5' }}
+          ZNOVU: ${{ inputs.znovu && '--znovu' || '' }}
         continue-on-error: true
       - name: Uložit výsledky
         run: |
