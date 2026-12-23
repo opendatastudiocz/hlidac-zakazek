@@ -19,7 +19,7 @@ REPO = "https://github.com/OpenDataStudiocz/hlidac-zakazek"
 NADPIS = "Report hlídače zakázek OpenDataStudio s.r.o."
 DNY = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
 REGISTRY = {"E-ZAK": "kraje, města, instituce", "NEN": "stát, kraje, města",
-            "Věstník VZ": "oznámení z celé republiky", "TED": "nadlimitní zakázky v EU"}
+            "Věstník VZ": "oznámení z celé republiky", "TED": "nadlimitní zakázky v Česku"}
 TEMATA = ["Demografické prognózy a analýzy", "Datové portály a ArcGIS Hub",
           "Mapové aplikace a vizualizace dat", "Zpracování statistických dat"]
 
@@ -107,7 +107,7 @@ def sestav(vyber, beh, historie, ted):
     casti.append(nadpis2("Co hlídač zkontroloval"))
     casti.append(tabulka([
         ("Poslední kontrola", f"{datum(beh_cas)} v {beh_cas.hour}:{beh_cas:%M}"),
-        ("Prošlých zakázek při poslední kontrole", cislo(beh["prosly"])),
+        ("Zakázek při poslední kontrole", cislo(beh["prosly"])),
         ("Z toho nově nalezených", cislo(beh["nove"])),
         ("Nově posouzených za 7 dní", cislo(nove_tyden)),
         ("Z toho prošlo filtrem", cislo(sum(h["relevantni"] for h in tyden))),
@@ -119,9 +119,10 @@ def sestav(vyber, beh, historie, ted):
     casti.append(nadpis2("Co hledáme"))
     casti.append('<ul style="margin:0;padding-left:20px">' + "".join(f"<li>{t}</li>" for t in TEMATA) + "</ul>")
     if beh["chyby"]:
-        casti.append(nadpis2("Nedostupné registry"))
-        casti.append('<p style="margin:0">Při poslední kontrole se nenačetly: '
-                     + escape(", ".join(map(nazev_zdroje, beh["chyby"]))) + ". Hlídač je příště zkusí znovu.</p>")
+        casti.append(nadpis2("Co se nenačetlo"))
+        casti.append('<ul style="margin:0;padding-left:20px">'
+                     + "".join(f"<li>{escape(nazev_zdroje(ch))}</li>" for ch in beh["chyby"])
+                     + '</ul><p style="margin:8px 0 0">Hlídač tyto zdroje příště zkusí znovu.</p>')
     casti.append(f'<p style="margin:28px 0 0;padding-top:12px;border-top:1px solid {LINKA};font-size:13px;color:{SEDA}">'
                  f'<a href="{REPO}#readme">Aktivní zakázky a seznam registrů</a><br>'
                  "Report chodí každou středu a navíc hned ráno, když se objeví nová vhodná zakázka.</p></div>")

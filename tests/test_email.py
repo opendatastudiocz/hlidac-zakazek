@@ -18,7 +18,7 @@ def test_bez_zakazek():
     assert predmet == "Hlídač zakázek: nic nového (30. 12. 2026)"
     assert NADPIS in html and "Dobrý den" not in html
     assert "posoudil 111 " in html  # den starý přesně týden už se nepočítá
-    assert "nenačetly: Město X." in html
+    assert "<li>Město X</li>" in html
 
 
 def test_se_zakazkou():
