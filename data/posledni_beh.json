@@ -1,7 +1,13 @@
 {
- "cas": "2026-12-23T07:13+01:00",
- "prosly": 1329,
- "nove": 111,
+ "cas": "2026-12-23T08:43+01:00",
+ "prosly": 1431,
+ "nove": 54,
+ "podle_registru": {
+  "E-ZAK": 562,
+  "NEN": 92,
+  "Věstník VZ": 393,
+  "TED": 384
+ },
  "relevantni_nove": 0,
  "nedoctene_detaily": 0,
  "chyby": [
