@@ -243,3 +243,5 @@ pip install -r requirements.txt pytest
 python -m hlidac
 python -m pytest
 ```
+
+Text e-mailu sestavuje [`hlidac/email_report.py`](hlidac/email_report.py).

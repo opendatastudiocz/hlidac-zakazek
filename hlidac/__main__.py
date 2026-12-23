@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import asdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -18,6 +19,7 @@ from .relevance import normalizuj, posud, tesne_vedle
 KOREN = Path(__file__).resolve().parent.parent
 PRECTENE = KOREN / "data" / "prectene.json"
 NALEZENE = KOREN / "data" / "nalezene.json"
+HISTORIE = KOREN / "data" / "historie.json"
 BEH = KOREN / "data" / "posledni_beh.json"
 README = KOREN / "README.md"
 BEZ_LHUTY_DNI = 30  # jak dlouho ukazovat zakázku, která lhůtu neuvádí
@@ -86,6 +88,15 @@ def obnov_readme(text, useky):
     return text
 
 
+def zapis_do_historie(historie, dnes, nove, relevantni):
+    """Jeden řádek na den, víc běhů za den se sčítá. Drží posledních 60 dní."""
+    po_dnech = {h["datum"]: dict(h) for h in historie}
+    den = po_dnech.setdefault(dnes.isoformat(), {"datum": dnes.isoformat(), "nove": 0, "relevantni": 0})
+    den["nove"] += nove
+    den["relevantni"] += relevantni
+    return [po_dnech[d] for d in sorted(po_dnech)][-60:]
+
+
 def main():
     ap = argparse.ArgumentParser(prog="hlidac")
     ap.add_argument("--dni", type=int, default=5, help="kolik dní zpět číst NEN, Věstník a TED")
@@ -99,6 +110,7 @@ def main():
     prectene, nalezene = _nacti(PRECTENE, {}), _nacti(NALEZENE, [])
     vsechny, chyby = zdroje.nacti_vse(dnes - timedelta(days=dni))
     nove = [z for z in vsechny if volby.znovu or z.id not in prectene]
+    poprve = sum(z.id not in prectene for z in nove)  # s --znovu jsou v nove i dříve přečtené
     nedoctene = {z.id for z in zdroje.dopln_popisy(nove)}
     pridane = vyber(nove, nalezene, dnes)
     nalezene += pridane
@@ -111,12 +123,14 @@ def main():
     hranice = (dnes - timedelta(days=PAMET_DNI)).isoformat()
     _uloz(PRECTENE, {k: v for k, v in sorted(prectene.items()) if v >= hranice})
     _uloz(NALEZENE, nalezene)
-    _uloz(BEH, {"cas": ted.isoformat(timespec="minutes"), "prosly": len(vsechny), "nove": len(nove),
+    _uloz(BEH, {"cas": ted.isoformat(timespec="minutes"), "prosly": len(vsechny), "nove": poprve,
+                "podle_registru": Counter(z.zdroj for z in vsechny),
                 "relevantni_nove": len(pridane), "nedoctene_detaily": len(nedoctene), "chyby": chyby})
+    _uloz(HISTORIE, zapis_do_historie(_nacti(HISTORIE, []), dnes, poprve, len(pridane)))
     README.write_text(obnov_readme(README.read_text(encoding="utf-8"), {
         "zakazky": tabulka_zakazek(nalezene, dnes), "ezak": tabulka_ezak()}), encoding="utf-8")
 
-    print(f"Prošlo {len(vsechny)} zakázek, nových {len(nove)}, relevantních {len(pridane)}.")
+    print(f"Prošlo {len(vsechny)} zakázek, nových {poprve}, relevantních {len(pridane)}.")
     for z in pridane:
         print(f"  + [{z['zdroj']}] {z['nazev']} | {z['zadavatel']} | {', '.join(z['temata'])}")
     # Pro kontrolu přísnosti filtru: co se tématu jen dotklo a neprošlo.
