@@ -2,7 +2,11 @@ name: Hlídač zakázek
 
 on:
   schedule:
-    - cron: "23 3 * * *" # 4:23 v zimě, 5:23 v létě; GitHub může start zpozdit
+    # GitHub plánované běhy občas zpozdí o hodiny nebo vynechá, proto tři pokusy.
+    # Jakmile jeden z nich v daný den uspěje, další se přeskočí.
+    - cron: "23 1 * * *"
+    - cron: "41 2 * * *"
+    - cron: "52 3 * * *"
   workflow_dispatch:
     inputs:
       dni:
@@ -25,18 +29,31 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # nejnovější stav, ne stav při zařazení do fronty
+      - name: Zjistit, jestli už dnes hlídač běžel
+        id: dnes
+        if: github.event_name == 'schedule'
+        run: |
+          if grep -q "\"cas\": \"$(TZ=Europe/Prague date +%F)" data/posledni_beh.json; then
+            echo "hotovo=ano" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
+        if: steps.dnes.outputs.hotovo != 'ano'
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
+        if: steps.dnes.outputs.hotovo != 'ano'
       - id: beh
+        if: steps.dnes.outputs.hotovo != 'ano'
         run: python -m hlidac --dni "$DNI" $ZNOVU
         env:
           DNI: ${{ inputs.dni || '5' }}
           ZNOVU: ${{ inputs.znovu && '--znovu' || '' }}
         continue-on-error: true
       - name: Uložit výsledky
+        if: steps.dnes.outputs.hotovo != 'ano'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
