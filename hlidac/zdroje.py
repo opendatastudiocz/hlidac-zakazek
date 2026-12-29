@@ -1,4 +1,4 @@
-"""Čtení otevřených zakázek z E-ZAK, NEN, Věstníku veřejných zakázek a TED."""
+"""Čtení otevřených zakázek z E-ZAK, NEN, Věstníku, TED, Zakázek GOV a JOSEPHINE."""
 import html
 import json
 import re
@@ -6,9 +6,11 @@ import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import date, datetime, timezone
 from pathlib import Path
 from threading import Semaphore
 from urllib.parse import unquote, urlsplit
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -33,11 +35,11 @@ class Zakazka:
 _zamky = defaultdict(lambda: Semaphore(SOUBEZNE_NA_WEB))
 
 
-def _get(url, **kw):
+def _get(url, metoda="GET", **kw):
     for pokus in range(1, 4):
         try:
             with _zamky[urlsplit(url).netloc]:
-                r = requests.get(url, headers=HLAVICKY, timeout=30, **kw)
+                r = requests.request(metoda, url, headers=HLAVICKY, timeout=30, **kw)
             r.raise_for_status()
             return r
         except requests.RequestException:
@@ -200,13 +202,99 @@ def ted(od):
         strana += 1
 
 
+# --- Zakázky GOV -------------------------------------------------------------
+
+GOV_API = "https://api.isd.nipez.cz/isd/seznam/zakazek/hlavni-seznam"
+GOV_DETAIL = "https://zakazky.gov.cz/verejne-zakazky/detail-zakazky"
+GOV_NA_STRANU = 50  # víc rozhraní nedovolí
+GOV_MAX_STRAN = 200
+
+
+def parsuj_gov(polozky):
+    zakazky = []
+    for p in polozky:
+        lhuta = p.get("lhuta_pro_podani") or ""
+        if lhuta:  # portál uvádí čas v UTC
+            lhuta = (datetime.fromisoformat(lhuta).astimezone(ZoneInfo("Europe/Prague"))
+                     .strftime("%Y-%m-%dT%H:%M"))
+        cislo = p["identifikator_NIPEZ"]
+        zakazky.append(Zakazka(f"gov:{cislo}", "Zakázky GOV", p["nazev_verejne_zakazky"].strip(),
+                               p.get("nazev_zadavatele") or "", f"{GOV_DETAIL}/{cislo}", lhuta,
+                               " ".join((p.get("popis_predmetu") or "").split())))
+    return zakazky
+
+
+def gov():
+    """Všechny aktivní zakázky z NEN, Tender areny, Tendermarketu a Věstníku."""
+    aktualne = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    zakazky, token = {}, ""
+    for _ in range(GOV_MAX_STRAN):
+        data = _get(GOV_API, "POST", json={
+            "filtr": {"skupinaZakazek": "AKTIVNI", "aktualni_datum": aktualne},
+            "strankovani": {"strankovaci_token_zaznamu": token, "pocet_zaznamu": GOV_NA_STRANU},
+            "razeni": {"atribut": "DATUM_UVEREJNENI_NA_ZAKAZKY_GOV", "typ_razeni": "SESTUPNE"},
+        }).json()
+        zakazky.update((z.id, z) for z in parsuj_gov(data["polozky"]))
+        if data["posledni_stranka"]:
+            if not zakazky:
+                raise ValueError("Zakázky GOV nevrátily žádnou zakázku")
+            return list(zakazky.values())
+        token = data["polozky"][-1]["strankovaci_token"]
+    # Neznámý filtr portál tiše ignoruje a vrací celý archiv.
+    raise ValueError("Zakázky GOV vrací příliš mnoho zakázek, filtr aktivních asi přestal platit")
+
+
+# --- JOSEPHINE ---------------------------------------------------------------
+
+JOSEPHINE = "https://josephine.proebiz.com/cs"
+JOSEPHINE_CR = 94  # číslo České republiky ve filtru podle místa
+
+
+def parsuj_josephine_seznam(text):
+    zakazky = []
+    for radek in BeautifulSoup(text, "html.parser").select("table tbody tr"):
+        bunky = radek.find_all("td")
+        odkaz = radek.find("a", href=re.compile(r"/tender/\d+/summary"))
+        if len(bunky) < 7 or not odkaz:
+            continue
+        cislo = re.search(r"/tender/(\d+)/", odkaz["href"])[1]
+        nazev, zadavatel = (" ".join(bunky[i].find("strong").get_text().split()) for i in (2, 4))
+        zakazky.append(Zakazka(f"josephine:{cislo}", "JOSEPHINE", nazev, zadavatel,
+                               f"{JOSEPHINE}/tender/{cislo}/summary", _cz_datum(bunky[6].get_text())))
+    return zakazky
+
+
+def josephine(dnes):
+    """České zakázky s otevřenou lhůtou. Řadí se od nejnovějších a ve stavu „probíhající“
+    zůstávají i dávno po lhůtě, proto čtení končí po třech stránkách bez otevřené zakázky."""
+    zakazky, prazdnych = {}, 0
+    for strana in range(1, 61):
+        nalez = parsuj_josephine_seznam(_get(
+            f"{JOSEPHINE}/public-tenders/all/{strana}",
+            params={"filter[nuts]": JOSEPHINE_CR, "filter[state]": "executed"}).text)
+        if strana == 1 and not nalez:
+            raise ValueError("JOSEPHINE změnila podobu stránky")
+        otevrene = [z for z in nalez if not z.lhuta or z.lhuta[:10] >= dnes.isoformat()]
+        zakazky.update((z.id, z) for z in otevrene)
+        prazdnych = 0 if otevrene else prazdnych + 1
+        if not nalez or prazdnych == 3:
+            break
+    return list(zakazky.values())
+
+
+def parsuj_josephine_popis(text):
+    nadpis = BeautifulSoup(text, "html.parser").find("dt", title="Popis předmětu VZ")
+    return " ".join(nadpis.find_next_sibling("dd").get_text(" ").split()) if nadpis else ""
+
+
 # --- Společné ----------------------------------------------------------------
 
 def nacti_vse(od):
     """Vrátí (zakázky, chyby). Výpadek jednoho zdroje nezastaví ostatní."""
     ukoly = [(f"E-ZAK {n} ({h})", lambda h=h, n=n: ezak_instalace_zakazky(h, n))
              for h, n in instalace_ezak()]
-    ukoly += [("NEN", lambda: nen(od)), ("Věstník VZ", lambda: vvz(od)), ("TED", lambda: ted(od))]
+    ukoly += [("NEN", lambda: nen(od)), ("Věstník VZ", lambda: vvz(od)), ("TED", lambda: ted(od)),
+              ("Zakázky GOV", gov), ("JOSEPHINE", lambda: josephine(date.today()))]
     zakazky, chyby = [], []
 
     def spust(ukol):
@@ -225,7 +313,7 @@ def nacti_vse(od):
 
 def dopln_popisy(zakazky):
     """Dočte popis předmětu z detailu; vrátí zakázky, u kterých se to nepovedlo."""
-    parsery = {"E-ZAK": parsuj_ezak_popis, "NEN": parsuj_nen_popis}
+    parsery = {"E-ZAK": parsuj_ezak_popis, "NEN": parsuj_nen_popis, "JOSEPHINE": parsuj_josephine_popis}
     cile = [z for z in zakazky if z.zdroj in parsery and not z.popis]
 
     def dopln(z):

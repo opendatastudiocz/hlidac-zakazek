@@ -141,7 +141,7 @@ def main():
     for ch in chyby:
         print("  ! " + ch, file=sys.stderr)
     # Když selže víc než třetina zdrojů, běh má skončit chybou, ne tichem.
-    return 1 if len(chyby) > (len(zdroje.instalace_ezak()) + 3) / 3 else 0
+    return 1 if len(chyby) > (len(zdroje.instalace_ezak()) + 5) / 3 else 0
 
 
 if __name__ == "__main__":

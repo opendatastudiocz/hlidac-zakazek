@@ -19,7 +19,8 @@ REPO = "https://github.com/OpenDataStudiocz/hlidac-zakazek"
 NADPIS = "Report hlídače zakázek OpenDataStudio s.r.o."
 DNY = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
 REGISTRY = {"E-ZAK": "kraje, města, instituce", "NEN": "stát, kraje, města",
-            "Věstník VZ": "oznámení z celé republiky", "TED": "nadlimitní zakázky v Česku"}
+            "Věstník VZ": "oznámení z celé republiky", "TED": "nadlimitní zakázky v Česku",
+            "Zakázky GOV": "NEN, Tender arena, Tendermarket", "JOSEPHINE": "nástroj firmy PROEBIZ"}
 TEMATA = ["Demografické prognózy a analýzy", "Datové portály a ArcGIS Hub",
           "Mapové aplikace a vizualizace dat", "Zpracování statistických dat"]
 

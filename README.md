@@ -18,8 +18,10 @@ Teď není otevřená žádná vhodná zakázka.
 | [NEN](https://nen.nipez.cz/verejne-zakazky) | Neukončené zakázky státu, krajů, měst a institucí uveřejněné za posledních 5 dní, včetně popisu. |
 | [Věstník veřejných zakázek](https://vvz.nipez.cz) | Nová oznámení o zahájení řízení ze všech nástrojů v zemi, podle názvu. Zakázky malého rozsahu tu nebývají. |
 | [TED](https://ted.europa.eu) | Nadlimitní zakázky českých zadavatelů v Úředním věstníku EU, včetně popisu. |
+| [Zakázky GOV](https://zakazky.gov.cz/verejne-zakazky) | Všechny aktivní zakázky z Tender areny, Tendermarketu a NEN včetně popisu a zakázek malého rozsahu, které do portálu dorazí. |
+| [JOSEPHINE](https://josephine.proebiz.com/cs/public-tenders/all) | České zakázky s otevřenou lhůtou včetně popisu a zakázek malého rozsahu. |
 
-Zakázky malého rozsahu, které zadavatel uveřejní jen v jiném nástroji (například Tender arena nebo Gemin) nebo jen na svém webu, hlídač nevidí.
+Zakázky malého rozsahu, které zadavatel uveřejní jen v jiném nástroji (například Gemin) nebo jen na svém webu, hlídač nevidí.
 
 ### Instalace E-ZAK
 
