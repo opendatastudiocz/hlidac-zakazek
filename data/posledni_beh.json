@@ -1,15 +1,15 @@
 {
- "cas": "2026-12-29T07:13+01:00",
- "prosly": 763,
- "nove": 63,
+ "cas": "2026-12-30T07:13+01:00",
+ "prosly": 858,
+ "nove": 148,
  "podle_registru": {
-  "E-ZAK": 556,
-  "NEN": 13,
-  "Věstník VZ": 82,
-  "TED": 112
+  "E-ZAK": 551,
+  "NEN": 24,
+  "Věstník VZ": 124,
+  "TED": 159
  },
  "relevantni_nove": 0,
- "nedoctene_detaily": 0,
+ "nedoctene_detaily": 1,
  "chyby": [
   "E-ZAK Generální finanční ředitelství (gfr.ezak.cz): ConnectTimeout: HTTPSConnectionPool(host='gfr.ezak.cz', port=443): Max retries exceeded with url: /contract_index.html?type=all&state=OFFERS&page=1 (Caused by Connect",
   "E-ZAK Správa železnic, státní organizace (zakazky.spravazeleznic.cz): ConnectTimeout: HTTPSConnectionPool(host='zakazky.spravazeleznic.cz', port=443): Max retries exceeded with url: /contract_index.html?type=all&state=OFFERS&page=1 (Cau",
