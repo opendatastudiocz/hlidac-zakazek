@@ -1,11 +1,11 @@
 {
- "cas": "2026-12-31T07:12+01:00",
- "prosly": 867,
- "nove": 78,
+ "cas": "2027-01-01T07:12+01:00",
+ "prosly": 901,
+ "nove": 28,
  "podle_registru": {
-  "E-ZAK": 549,
-  "NEN": 31,
-  "Věstník VZ": 160,
+  "E-ZAK": 545,
+  "NEN": 37,
+  "Věstník VZ": 192,
   "TED": 127
  },
  "relevantni_nove": 0,
